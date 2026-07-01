@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Official Salary & DA Hike Comparative Statement</title>
+    <!-- Tailwind CSS for high fidelity component layout -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy-blue: #1e3a8a;
+            --gold: #b45309;
+            --bg-light: #f8fafc;
+            --card-bg: #ffffff;
+            --text-dark: #0f172a;
+            --border-color: #cbd5e1;
+            --success-bg: #f0fdf4;
+            --success-border: #bbf7d0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.5;
+        }
+
+        /* Print formatting override */
+        @media print {
+            body {
+                background: white;
+                color: black;
+                padding: 0;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-full-width {
+                width: 100% !important;
+                max-width: 100% !important;
+            }
+            .print-grid {
+                display: grid !important;
+                grid-template-columns: 1fr 1fr !important;
+                gap: 20px !important;
+            }
+            .card {
+                border: 1px solid #000 !important;
+                box-shadow: none !important;
+                padding: 15px !important;
+                background: white !important;
+            }
+            #printHeader {
+                display: block !important;
+                text-align: center;
+                margin-bottom: 25px;
+                border-bottom: 2px solid black;
+                padding-bottom: 10px;
+            }
+        }
+
+        #printHeader {
+            display: none;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+<div class="max-w-4xl mx-auto">
+    <!-- Main Banner -->
+    <div class="bg-gradient-to-r from-blue-900 to-blue-800 text-white p-6 md:p-8 rounded-xl shadow-lg text-center border-b-4 border-amber-600 mb-8 no-print">
+        <h1 class="text-xl md:text-3xl font-extrabold tracking-tight">Salary & Dearness Allowance Impact Audit</h1>
+        <p class="text-sm md:text-base text-blue-200 mt-2 font-medium">Comparative Financial Analysis Statement featuring Standard Slab P-Tax Deductions</p>
+    </div>
+
+    <!-- Official Print Header (Rendered on paper/PDF export only) -->
+    <div id="printHeader" class="text-center mb-6">
+        <h2 class="text-2xl font-bold uppercase tracking-wider text-slate-900">Official Salary & DA Revision Audit Statement</h2>
+        <p class="text-sm text-slate-600 mt-1">Audit Baseline Basic Pay: <strong>₹<span id="prtBaseBP">0</span></strong></p>
+    </div>
+
+    <div class="grid grid-cols-1 gap-6">
+        
+        <!-- INPUT CONTROLS PANEL -->
+        <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm no-print">
+            <h3 class="text-base font-bold text-blue-900 uppercase tracking-wider border-b border-slate-100 pb-3 mb-5">1. Compensation Parameter Settings</h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
+                <div class="flex flex-col">
+                    <label class="text-sm font-semibold text-slate-700 mb-2" for="basicPay">Basic Pay (BP) Baseline (₹)</label>
+                    <input class="border border-slate-300 rounded-lg p-3 text-base font-medium focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all" type="number" id="basicPay" value="104400" min="0" oninput="runSalaryPipeline()">
+                </div>
+                
+                <div class="flex flex-col">
+                    <label class="text-sm font-semibold text-slate-700 mb-2" for="medAllowance">Medical Allowance (M.A.) (₹)</label>
+                    <input class="border border-slate-300 rounded-lg p-3 text-base font-medium focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all" type="number" id="medAllowance" value="500" min="0" oninput="runSalaryPipeline()">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
+                <div class="flex flex-col">
+                    <label class="text-sm font-semibold text-slate-700 mb-2" for="addlRemuneration">Additional Remuneration / Allowances (₹)</label>
+                    <input class="border border-slate-300 rounded-lg p-3 text-base font-medium focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all" type="number" id="addlRemuneration" value="0" min="0" placeholder="Optional allowances" oninput="runSalaryPipeline()">
+                </div>
+                
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="flex flex-col">
+                        <label class="text-xs font-semibold text-slate-500 mb-2" for="currentDA">Current DA %</label>
+                        <input class="border border-slate-300 rounded-lg p-3 text-base font-medium focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all text-center" type="number" id="currentDA" value="18" min="0" max="200" oninput="runSalaryPipeline()">
+                    </div>
+                    <div class="flex flex-col">
+                        <label class="text-xs font-semibold text-slate-500 mb-2" for="revisedDA">Proposed Hiked DA %</label>
+                        <input class="border border-slate-300 rounded-lg p-3 text-base font-medium focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all text-center" type="number" id="revisedDA" value="38" min="0" max="200" oninput="runSalaryPipeline()">
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
+                <div class="flex flex-col">
+                    <label class="text-sm font-semibold text-slate-700 mb-2" for="hraMode">HRA Calculation Method</label>
+                    <select class="border border-slate-300 rounded-lg p-3 text-base font-medium focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all" id="hraMode" onchange="toggleHraInput(); runSalaryPipeline();">
+                        <option value="auto">Auto 12% of BP (Capped at ₹12,000)</option>
+                        <option value="manual">Manual Override Mode</option>
+                    </select>
+                </div>
+
+                <div class="flex flex-col">
+                    <label id="hraLabel" class="text-sm font-semibold text-slate-400 mb-2" for="customHra">Manual HRA Override Value (₹)</label>
+                    <input class="border border-slate-200 bg-slate-50 text-slate-400 rounded-lg p-3 text-base font-medium focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all" type="number" id="customHra" value="12000" min="0" disabled oninput="runSalaryPipeline()">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="flex flex-col">
+                    <label class="text-sm font-semibold text-slate-700 mb-2" for="manualPF">Provident Fund (PF) Deduction (₹)</label>
+                    <input class="border border-slate-300 rounded-lg p-3 text-base font-medium focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all" type="number" id="manualPF" value="1800" min="0" oninput="runSalaryPipeline()">
+                </div>
+                
+                <div class="flex flex-col">
+                    <label class="text-sm font-semibold text-slate-700 mb-2" for="manualIT">Income Tax (IT) Deduction (₹)</label>
+                    <input class="border border-slate-300 rounded-lg p-3 text-base font-medium focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all" type="number" id="manualIT" value="2500" min="0" oninput="runSalaryPipeline()">
+                </div>
+            </div>
+        </div>
+
+        <!-- STATEMENT RESULTS CONTAINER -->
+        <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm" id="printArea">
+            <h3 class="text-base font-bold text-blue-900 uppercase tracking-wider border-b border-slate-100 pb-3 mb-6 no-print">2. Statement Analysis Breakdown</h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 print-grid">
+                
+                <!-- COLUMN A: CURRENT DA SCENARIO -->
+                <div class="border border-slate-200 bg-slate-50 rounded-xl p-5 shadow-xs flex flex-col card">
+                    <div class="text-sm font-bold text-slate-800 uppercase tracking-wider text-center border-b border-slate-200 pb-2 mb-4">
+                        Baseline Scenario (<span id="txtCurrentDAPct">18</span>% DA)
+                    </div>
+                    
+                    <!-- Earnings List -->
+                    <div class="space-y-2 flex-grow">
+                        <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">I. Earnings & Allowances</div>
+                        <div class="flex justify-between text-sm text-slate-600">
+                            <span>Basic Pay:</span>
+                            <span class="view-bp font-medium">₹0</span>
+                        </div>
+                        <div class="flex justify-between text-sm text-slate-600">
+                            <span>Dearness Allowance (DA):</span>
+                            <span id="valCurrentDAAmt" class="font-medium">₹0</span>
+                        </div>
+                        <div class="flex justify-between text-sm text-slate-600">
+                            <span>House Rent Allowance (HRA):</span>
+                            <span class="view-hra font-medium">₹0</span>
+                        </div>
+                        <div class="flex justify-between text-sm text-slate-600">
+                            <span>Medical Allowance (M.A.):</span>
+                            <span class="view-ma font-medium">₹0</span>
+                        </div>
+                        <div class="flex justify-between text-sm text-slate-600">
+                            <span>Addl. Remuneration:</span>
+                            <span class="view-addl font-medium">₹0</span>
+                        </div>
+                        
+                        <!-- Highlight Gross Total First -->
+                        <div class="flex justify-between font-bold text-base text-blue-900 border-t border-slate-200 pt-3 mt-3">
+                            <span>GROSS TOTAL (A):</span>
+                            <span id="valCurrentGross">₹0</span>
+                        </div>
+                    </div>
+
+                    <!-- Deductions List -->
+                    <div class="space-y-2 mt-6 border-t border-dashed border-slate-200 pt-4 flex-grow">
+                        <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">II. Deductions</div>
+                        <div class="flex justify-between text-sm text-red-600">
+                            <span>Provident Fund (PF):</span>
+                            <span class="view-pf font-medium">-₹0</span>
+                        </div>
+                        <div class="flex justify-between text-sm text-red-600">
+                            <span>Income Tax (IT):</span>
+                            <span class="view-it font-medium">-₹0</span>
+                        </div>
+                        <div class="flex justify-between text-sm text-red-600">
+                            <span>Professional Tax (P-Tax):</span>
+                            <span id="valCurrentPTax" class="font-medium">-₹0</span>
+                        </div>
+
+                        <!-- Highlight Total Deductions -->
+                        <div class="flex justify-between font-semibold text-sm text-red-700 border-t border-slate-200 pt-3 mt-3">
+                            <span>Total Deductions (B):</span>
+                            <span id="valCurrentTotalDeductions">-₹0</span>
+                        </div>
+                    </div>
+
+                    <!-- Net Payoff -->
+                    <div class="bg-blue-50 border border-blue-100 rounded-lg p-4 mt-6 flex justify-between items-center">
+                        <span class="text-sm font-bold text-blue-900">NET MONTHLY TAKE-HOME (A - B):</span>
+                        <span id="valCurrentNet" class="text-xl font-extrabold text-blue-950">₹0</span>
+                    </div>
+                </div>
+
+                <!-- COLUMN B: REVISED/CHANGED DA SCENARIO -->
+                <div class="border border-green-200 bg-green-50/40 rounded-xl p-5 shadow-xs flex flex-col card">
+                    <div class="text-sm font-bold text-green-900 uppercase tracking-wider text-center border-b border-green-200 pb-2 mb-4">
+                        Revised Hiked Scenario (<span id="txtRevisedDAPct">38</span>% DA)
+                    </div>
+                    
+                    <!-- Earnings List -->
+                    <div class="space-y-2 flex-grow">
+                        <div class="text-xs font-bold text-green-600 uppercase tracking-wider mb-2">I. Earnings & Allowances</div>
+                        <div class="flex justify-between text-sm text-slate-600">
+                            <span>Basic Pay:</span>
+                            <span class="view-bp font-medium">₹0</span>
+                        </div>
+                        <div class="flex justify-between text-sm text-slate-600">
+                            <span>Dearness Allowance (DA):</span>
+                            <span id="valRevisedDAAmt" class="font-medium text-green-700 font-semibold">₹0</span>
+                        </div>
+                        <div class="flex justify-between text-sm text-slate-600">
+                            <span>House Rent Allowance (HRA):</span>
+                            <span class="view-hra font-medium">₹0</span>
+                        </div>
+                        <div class="flex justify-between text-sm text-slate-600">
+                            <span>Medical Allowance (M.A.):</span>
+                            <span class="view-ma font-medium">₹0</span>
+                        </div>
+                        <div class="flex justify-between text-sm text-slate-600">
+                            <span>Addl. Remuneration:</span>
+                            <span class="view-addl font-medium">₹0</span>
+                        </div>
+                        
+                        <!-- Highlight Gross Total First -->
+                        <div class="flex justify-between font-bold text-base text-green-900 border-t border-green-200 pt-3 mt-3">
+                            <span>GROSS TOTAL (A):</span>
+                            <span id="valRevisedGross">₹0</span>
+                        </div>
+                    </div>
+
+                    <!-- Deductions List -->
+                    <div class="space-y-2 mt-6 border-t border-dashed border-green-200 pt-4 flex-grow">
+                        <div class="text-xs font-bold text-green-700 uppercase tracking-wider mb-2">II. Deductions</div>
+                        <div class="flex justify-between text-sm text-red-600">
+                            <span>Provident Fund (PF):</span>
+                            <span class="view-pf font-medium">-₹0</span>
+                        </div>
+                        <div class="flex justify-between text-sm text-red-600">
+                            <span>Income Tax (IT):</span>
+                            <span class="view-it font-medium">-₹0</span>
+                        </div>
+                        <div class="flex justify-between text-sm text-red-600">
+                            <span>Professional Tax (P-Tax):</span>
+                            <span id="valRevisedPTax" class="font-medium">-₹0</span>
+                        </div>
+
+                        <!-- Highlight Total Deductions -->
+                        <div class="flex justify-between font-semibold text-sm text-red-700 border-t border-green-200 pt-3 mt-3">
+                            <span>Total Deductions (B):</span>
+                            <span id="valRevisedTotalDeductions">-₹0</span>
+                        </div>
+                    </div>
+
+                    <!-- Net Payoff -->
+                    <div class="bg-green-100 border border-green-200 rounded-lg p-4 mt-6 flex justify-between items-center">
+                        <span class="text-sm font-bold text-green-950">NET MONTHLY TAKE-HOME (A - B):</span>
+                        <span id="valRevisedNet" class="text-xl font-extrabold text-green-900">₹0</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- NET INCOME GAINS PANEL -->
+            <div class="mt-6 border border-blue-200 bg-blue-50/60 rounded-xl p-5 text-center shadow-xs">
+                <span class="text-sm font-bold text-slate-600 block uppercase tracking-wide">Net Monthly Income Gain Benefit</span>
+                <div class="text-2xl md:text-3xl font-black text-blue-900 my-1" id="valNetIncrease">₹0</div>
+                <p class="text-xs text-slate-500 italic mt-1">Reflects direct monthly payout scale variations generated based on standard state rules & deduction thresholds.</p>
+            </div>
+        </div>
+
+        <!-- PRINT / EXPORT OPTION -->
+        <div class="text-center no-print mt-2">
+            <button class="bg-blue-900 text-white font-bold hover:bg-blue-800 transition-all rounded-lg px-8 py-3 shadow-md focus:ring-4 focus:ring-blue-100 active:scale-[0.98]" onclick="window.print()">
+                Print / Export Audit Sheet
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    // Toggle state for override-based HRA Inputs
+    function toggleHraInput() {
+        const mode = document.getElementById('hraMode').value;
+        const input = document.getElementById('customHra');
+        const label = document.getElementById('hraLabel');
+        if (mode === 'manual') {
+            input.disabled = false;
+            input.className = "border border-slate-300 bg-white text-slate-800 rounded-lg p-3 text-base font-medium focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all";
+            label.className = "text-sm font-semibold text-slate-700 mb-2";
+        } else {
+            input.disabled = true;
+            input.className = "border border-slate-200 bg-slate-50 text-slate-400 rounded-lg p-3 text-base font-medium focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all";
+            label.className = "text-sm font-semibold text-slate-400 mb-2";
+        }
+    }
+
+    // Professional Tax slab lookup (standardized)
+    function calculateStandardPTax(grossPay) {
+        if (grossPay <= 10000) return 0;
+        if (grossPay <= 15000) return 110;
+        if (grossPay <= 25000) return 130;
+        if (grossPay <= 40000) return 150;
+        return 200;
+    }
+
+    // Principal Calculation Engine
+    function runSalaryPipeline() {
+        const baseBP = parseFloat(document.getElementById('basicPay').value) || 0;
+        const maVal = parseFloat(document.getElementById('medAllowance').value) || 0;
+        const addlVal = parseFloat(document.getElementById('addlRemuneration').value) || 0;
+        
+        // HRA Logic (Auto 12% capped at ₹12,000, or Manual Override)
+        const hraMode = document.getElementById('hraMode').value;
+        let finalHra = 0;
+        if (hraMode === 'auto') {
+            finalHra = baseBP * 0.12;
+            if (finalHra > 12000) finalHra = 12000;
+            finalHra = Math.round(finalHra);
+        } else {
+            finalHra = parseFloat(document.getElementById('customHra').value) || 0;
+        }
+
+        const daRateCurrent = parseFloat(document.getElementById('currentDA').value) || 0;
+        const daRateRevised = parseFloat(document.getElementById('revisedDA').value) || 0;
+        
+        const pfDeduction = parseFloat(document.getElementById('manualPF').value) || 0;
+        const itDeduction = parseFloat(document.getElementById('manualIT').value) || 0;
+
+        // Baseline (Current DA) Scenario Calculations
+        const currentDAAmt = Math.round(baseBP * (daRateCurrent / 100));
+        const currentGross = baseBP + currentDAAmt + finalHra + maVal + addlVal;
+        const currentPTax = calculateStandardPTax(currentGross);
+        const currentTotalDeductions = pfDeduction + itDeduction + currentPTax;
+        const currentNet = currentGross - currentTotalDeductions;
+        const verifiedCurrentNet = currentNet < 0 ? 0 : currentNet;
+
+        // Revised (Hiked DA) Scenario Calculations
+        const revisedDAAmt = Math.round(baseBP * (daRateRevised / 100));
+        const revisedGross = baseBP + revisedDAAmt + finalHra + maVal + addlVal;
+        const revisedPTax = calculateStandardPTax(revisedGross);
+        const revisedTotalDeductions = pfDeduction + itDeduction + revisedPTax;
+        const revisedNet = revisedGross - revisedTotalDeductions;
+        const verifiedRevisedNet = revisedNet < 0 ? 0 : revisedNet;
+
+        // Difference analysis
+        const netGains = verifiedRevisedNet - verifiedCurrentNet;
+
+        // Render Values Globally across matching labels
+        document.querySelectorAll('.view-bp').forEach(el => el.innerText = "₹" + baseBP.toLocaleString('en-IN'));
+        document.querySelectorAll('.view-hra').forEach(el => el.innerText = "₹" + finalHra.toLocaleString('en-IN'));
+        document.querySelectorAll('.view-ma').forEach(el => el.innerText = "₹" + maVal.toLocaleString('en-IN'));
+        document.querySelectorAll('.view-addl').forEach(el => el.innerText = "₹" + addlVal.toLocaleString('en-IN'));
+        document.querySelectorAll('.view-pf').forEach(el => el.innerText = "-₹" + pfDeduction.toLocaleString('en-IN'));
+        document.querySelectorAll('.view-it').forEach(el => el.innerText = "-₹" + itDeduction.toLocaleString('en-IN'));
+
+        // Current DA Case Values
+        document.getElementById('txtCurrentDAPct').innerText = daRateCurrent;
+        document.getElementById('valCurrentDAAmt').innerText = "₹" + currentDAAmt.toLocaleString('en-IN');
+        document.getElementById('valCurrentGross').innerText = "₹" + currentGross.toLocaleString('en-IN');
+        document.getElementById('valCurrentPTax').innerText = "-₹" + currentPTax.toLocaleString('en-IN');
+        document.getElementById('valCurrentTotalDeductions').innerText = "-₹" + currentTotalDeductions.toLocaleString('en-IN');
+        document.getElementById('valCurrentNet').innerText = "₹" + verifiedCurrentNet.toLocaleString('en-IN');
+
+        // Revised DA Case Values
+        document.getElementById('txtRevisedDAPct').innerText = daRateRevised;
+        document.getElementById('valRevisedDAAmt').innerText = "₹" + revisedDAAmt.toLocaleString('en-IN');
+        document.getElementById('valRevisedGross').innerText = "₹" + revisedGross.toLocaleString('en-IN');
+        document.getElementById('valRevisedPTax').innerText = "-₹" + revisedPTax.toLocaleString('en-IN');
+        document.getElementById('valRevisedTotalDeductions').innerText = "-₹" + revisedTotalDeductions.toLocaleString('en-IN');
+        document.getElementById('valRevisedNet').innerText = "₹" + verifiedRevisedNet.toLocaleString('en-IN');
+
+        // Net Increase display
+        document.getElementById('valNetIncrease').innerText = "₹" + netGains.toLocaleString('en-IN');
+
+        // Render system variables to hidden printable elements
+        document.getElementById('prtBaseBP').innerText = baseBP.toLocaleString('en-IN');
+    }
+
+    // Trigger Initial Setup on window load
+    window.onload = function() {
+        runSalaryPipeline();
+    };
+</script>
+</body>
+</html>
+`
